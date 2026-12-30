@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Paso a Paso — rutinas, calma y pequeños avances</title>
+  <meta name="description" content="Una app sencilla para sostener tus anclas del día, probar aficiones sin culpa, escribir lo que sientes y tener herramientas de calma. Sin castigos ni rachas perfectas.">
+  <meta name="theme-color" content="#1F6F5C">
+  <meta name="color-scheme" content="light">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Paso a Paso">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Saltar al contenido</a>
+  <div id="app" class="app"></div>
+  <div id="welcomeRoot"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+  <noscript>
+    <div class="fatal">
+      <h1>Paso a Paso necesita JavaScript</h1>
+      <p>Activa JavaScript en tu navegador para usar tus rutinas y tu diario. Tus datos se guardan solo en tu teléfono.</p>
+    </div>
+  </noscript>
+  <script src="./app.js" defer></script>
+</body>
+</html>

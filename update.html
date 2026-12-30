@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Actualizando Paso a Paso…</title>
+  <meta name="theme-color" content="#1F6F5C">
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #F6F1E8; color: #1F302A; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 24px; }
+    .box { max-width: 420px; background: #FFFDF8; border: 1px solid #E5DCCB; border-radius: 22px; padding: 28px; box-shadow: 0 12px 35px rgba(31,48,42,.1); text-align: center; }
+    .leaf { font-size: 42px; }
+    h1 { font-size: 1.5rem; margin: 8px 0 10px; }
+    p { color: #65756E; line-height: 1.55; margin: 0 0 18px; }
+    a { display: inline-block; background: #1F6F5C; color: #fff; text-decoration: none; padding: 13px 22px; border-radius: 14px; font-weight: 750; }
+    small { display: block; margin-top: 14px; color: #65756E; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="leaf">🌿</div>
+    <h1>Actualizando Paso a Paso…</h1>
+    <p id="msg">Limpiando la copia vieja de la app. Tus anclas, aficiones y diario se conservan en este teléfono.</p>
+    <a id="go" href="./" hidden>Volver a la app</a>
+    <small>Si no vuelve sola, toca el botón.</small>
+  </div>
+  <script>
+    (async function () {
+      try {
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(function (r) { return r.unregister(); }));
+        }
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(function (k) { return caches.delete(k); }));
+        }
+      } catch (e) {}
+      location.replace('./?v=' + Date.now());
+    })();
+  </script>
+</body>
+</html>
