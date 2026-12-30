@@ -96,3 +96,4 @@ Luego abre `http://127.0.0.1:8090/`. (La PWA necesita `localhost` o HTTPS para e
 - **Playwright (390×844):** bienvenida; 29 aficiones y filtros; elegir afición y feedback; 4 anclas; día completo; cambiar afición; ánimo bajo y modo mínimo; diario y persistencia; respiración; anclaje; copiar frase; temporizador (inicio y vencimiento); ajustes; exportar e importar respaldo; recarga offline; 0 errores de consola y 0 respuestas HTTP ≥400.
 - **Móvil pequeño (360×640):** sin desbordes horizontales en Hoy, Aficiones, Diario y Apoyo.
 - **Service worker:** activo; la app recarga sin internet.
+- **En vivo (GitHub Pages):** manifest `standalone` con 3 iconos, service worker controlador activo, `#hoy` con 4 anclas, marcado de un ancla persistente tras recargar **sin red** y 0 errores de consola o respuestas ≥400.
